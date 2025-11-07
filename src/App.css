@@ -1,0 +1,331 @@
+/* ==============================
+   Global Styles
+============================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html {
+  height: 100%;
+  background: #f4f5fa;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #1e293b;
+}
+
+/* ==============================
+   App Layout
+============================== */
+.app-container {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 100%);
+  overflow: hidden;
+}
+
+/* ==============================
+   Sidebar
+============================== */
+.sidebar {
+  width: 70px;
+  background: #0f172a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 0;
+  gap: 28px;
+  transition: width 0.3s ease;
+  box-shadow: 3px 0 10px rgba(0, 0, 0, 0.15);
+}
+
+.sidebar:hover {
+  width: 90px;
+}
+
+.logo img {
+  width: 55px;
+  transition: transform 0.3s ease;
+}
+
+.sidebar:hover .logo img {
+  transform: scale(1.1);
+}
+
+/* Sidebar Buttons */
+.sidebar-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.sidebar-button svg {
+  stroke: #60a5fa;
+  transition: stroke 0.3s ease;
+}
+
+.sidebar-button:hover {
+  background-color: #1e293b;
+  transform: scale(1.15);
+}
+
+.sidebar-button:hover svg {
+  stroke: #93c5fd;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 20px;
+}
+
+/* ==============================
+   Main Content
+============================== */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  overflow-y: auto;
+  background: #f9fafb;
+}
+
+/* Title */
+.title {
+  color: #3730a3;
+  font-size: 2.6rem;
+  font-weight: 700;
+  margin: 24px 0;
+  text-align: center;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 8px rgba(99, 102, 241, 0.2);
+}
+
+/* ==============================
+   Search Bar
+============================== */
+.search-form {
+  display: flex;
+  align-items: center;
+  background: #1e1b4b;
+  border-radius: 40px;
+  padding: 12px 20px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.3);
+  position: sticky;
+  top: 10px;
+  z-index: 10;
+  transition: box-shadow 0.3s ease;
+  gap: 10px;
+}
+
+.search-form:focus-within {
+  box-shadow: 0 0 18px rgba(99, 102, 241, 0.6);
+}
+
+.search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #dbeafe;
+  font-size: 1.1rem;
+  outline: none;
+  padding: 10px 12px;
+}
+
+.search-input::placeholder {
+  color: #93c5fd;
+}
+
+.search-input:focus {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+}
+
+/* Buttons */
+.search-button,
+.voice-button {
+  border: none;
+  border-radius: 12px;
+  padding: 10px 16px;
+  cursor: pointer;
+  background: #334155;
+  color: #60a5fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.search-button {
+  width: 85px;
+  height: 45px;
+}
+
+.voice-button {
+  width: 45px;
+  height: 45px;
+}
+
+.search-button:hover:not(:disabled),
+.voice-button:hover:not(.listening) {
+  background: #60a5fa;
+  color: #0f172a;
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.4);
+}
+
+.search-button:disabled {
+  background: #555;
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+.voice-button.listening {
+  background: #60a5fa;
+  color: #0f172a;
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.7);
+  animation: pulse 1.5s infinite;
+}
+
+/* Pulse animation */
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 16px rgba(99, 102, 241, 0.8); }
+  50% { box-shadow: 0 0 25px rgba(99, 102, 241, 0.5); }
+}
+
+/* Inline mic chat */
+.inline-voice-chat {
+  display: flex;
+  align-items: center;
+  margin-left: 6px;
+}
+
+.inline-voice-chat .voice-chat-button {
+  background-color: rgba(96, 165, 250, 0.2);
+  color: #1e40af;
+  border: none;
+  border-radius: 50%;
+  padding: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.inline-voice-chat .voice-chat-button.active {
+  background-color: #22c55e;
+  color: white;
+}
+
+.inline-voice-chat .voice-chat-button:hover {
+  background-color: #155e75;
+  color: #fff;
+}
+
+/* ==============================
+   Chat Area
+============================== */
+.chat-fullwidth {
+  margin: 30px auto;
+  width: 100%;
+  max-width: 1200px;
+  background: rgba(226, 232, 240, 0.5);
+  border-radius: 20px;
+  padding: 24px;
+  color: #1e293b;
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.3);
+  overflow-y: auto;
+  min-height: 320px;
+}
+
+/* Messages */
+.chat-message {
+  display: flex;
+  margin-bottom: 16px;
+}
+
+.chat-message.user-message {
+  justify-content: flex-end;
+}
+
+.chat-message.ai-message {
+  justify-content: flex-start;
+}
+
+.message-bubble {
+  max-width: 85%;
+  padding: 14px 20px;
+  border-radius: 18px;
+  line-height: 1.5;
+  font-size: 1rem;
+  white-space: pre-line;
+  word-break: break-word;
+  transition: all 0.3s ease;
+}
+
+.user-message .message-bubble {
+  background: #c7d2fe;
+  color: #1e3a8a;
+  box-shadow: 0 0 8px rgba(99, 102, 241, 0.2);
+}
+
+.ai-message .message-bubble {
+  background: #e0f2fe;
+  color: #075985;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.2);
+}
+
+/* Typing animation */
+.message-bubble.typing {
+  border-right: 2px solid #64748b;
+  animation: typing-cursor 0.8s infinite;
+}
+
+@keyframes typing-cursor {
+  0%, 100% { border-color: transparent; }
+  50% { border-color: #475569; }
+}
+
+/* ==============================
+   Feedback / Alerts
+============================== */
+.feedback {
+  margin-top: 28px;
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #dc2626;
+  text-shadow: 0 0 6px rgba(239, 68, 68, 0.4);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ==============================
+   Scrollbar Styling
+============================== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6366f1;
+}
